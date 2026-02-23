@@ -106,10 +106,10 @@ export function LoginScreen() {
             <div className="mt-4 rounded-md bg-muted px-3 py-2.5 text-xs text-muted-foreground">
               <p className="font-semibold text-foreground mb-1">Credenciales de prueba:</p>
               <p>
-                Administrador: <span className="font-mono font-semibold text-foreground">admin</span> / cualquier contrasena
+                Administrador: <span className=" font-semibold text-foreground">admin</span> / cualquier contrasena
               </p>
               <p>
-                Cajero: <span className="font-mono font-semibold text-foreground">cajero</span> / cualquier contrasena
+                Cajero: <span className=" font-semibold text-foreground">cajero</span> / cualquier contrasena
               </p>
             </div>
           </CardContent>

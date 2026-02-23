@@ -42,7 +42,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es">
-      <body className="font-sans antialiased">
+      <body className={`${nunitoSans.variable} font-sans antialiased`}>
         {children}
         <Analytics />
       </body>

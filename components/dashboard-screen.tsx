@@ -47,7 +47,7 @@ export function DashboardScreen() {
     <main className="mx-auto max-w-7xl px-4 py-6 lg:px-6">
       {/* Search */}
       <div className="mb-8">
-        <div className="mx-auto max-w-2xl">
+        <div className="mx-auto max-w-xl">
           <h2 className="mb-3 text-center text-xl font-bold text-foreground">
             Consultar Ficha Tecnica
           </h2>
@@ -123,7 +123,7 @@ export function DashboardScreen() {
                             </div>
                             <div className="min-w-0 flex-1">
                               <div className="flex items-center gap-2">
-                                <span className="text-xs font-mono font-semibold text-muted-foreground">
+                                <span className="text-xs  font-semibold text-muted-foreground">
                                   {empresa.codigo}
                                 </span>
                                 <Badge
@@ -146,7 +146,7 @@ export function DashboardScreen() {
                               </h4>
                               <p className="mt-1.5 text-xs text-muted-foreground">
                                 TRN:{" "}
-                                <span className="font-mono font-semibold text-foreground">
+                                <span className=" font-semibold text-foreground">
                                   {empresa.trn}
                                 </span>
                               </p>

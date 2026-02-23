@@ -87,7 +87,7 @@ export function EmpresaDetalleScreen() {
       </Button>
 
       {/* Header */}
-      <div className="mb-6 rounded-xl border border-border bg-card p-5">
+      <div className={empresa.buscaCodigoPorNombre ? "mb-6 rounded-xl border border-border bg-card p-5" : "mb-6 rounded-xl border border-border bg-card p-5 w-full lg:max-w-3xl mx-auto"}>
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div>
             <div className="flex flex-wrap items-center gap-2">
@@ -107,7 +107,7 @@ export function EmpresaDetalleScreen() {
             <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
               <span>
                 Codigo:{" "}
-                <span className="font-mono font-semibold text-foreground">
+                <span className=" font-semibold text-foreground">
                   {empresa.codigo}
                 </span>
               </span>
@@ -119,7 +119,7 @@ export function EmpresaDetalleScreen() {
               </span>
               <span>
                 No. Cliente:{" "}
-                <span className="font-mono font-semibold text-foreground">
+                <span className=" font-semibold text-foreground">
                   {empresa.numeroCliente}
                 </span>
               </span>
@@ -128,291 +128,287 @@ export function EmpresaDetalleScreen() {
         </div>
       </div>
 
-      {/* All sections in a single scroll view */}
-      <div className="flex flex-col gap-6">
+      {/* All sections in a single scroll view - Grid Layout */}
+      <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
 
-        {/* ─── Section: Configuracion Transaccional ─── */}
-        <SectionBlock
-          icon={<Banknote className="h-4 w-4 text-accent" />}
-          title="Configuracion Transaccional"
-        >
-          <div className="overflow-hidden rounded-lg border border-border">
-            <Table>
-              <TableBody>
-                <DetailRow label="TRN Normal">
-                  <span className="font-mono font-bold text-foreground">
-                    {empresa.trn}
-                  </span>
-                </DetailRow>
-                <DetailRow label="Monedas Aceptadas">
-                  <div className="flex flex-wrap gap-1.5">
-                    {empresa.monedasAceptadas.map((m) => (
-                      <Badge
-                        key={m}
-                        className="bg-primary/10 text-primary font-mono font-bold px-2.5 py-0.5"
-                      >
-                        {m}
-                      </Badge>
-                    ))}
-                  </div>
-                </DetailRow>
-                <DetailRow label="Agencia que Contabiliza">
-                  <span className="font-semibold text-foreground">
-                    {empresa.agenciaContabiliza}
-                  </span>
-                </DetailRow>
-                <DetailRow label="Transacciones No Aplicadas">
-                  <ul className="flex flex-col gap-1">
-                    {empresa.transaccionesNoAplicadas.map((t, i) => (
-                      <li
-                        key={i}
-                        className="flex items-start gap-2 text-sm text-foreground"
-                      >
-                        <XCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-destructive" />
-                        {t}
-                      </li>
-                    ))}
-                  </ul>
-                </DetailRow>
-              </TableBody>
-            </Table>
-          </div>
-        </SectionBlock>
+        {/* Left column - Main sections */}
+        <div className={empresa.buscaCodigoPorNombre ? "lg:col-span-3 flex flex-col gap-8" : "lg:col-span-5 flex flex-col gap-8 items-center"}>
+          <div className={empresa.buscaCodigoPorNombre ? "" : "w-full lg:max-w-3xl"}>
 
-        {/* ─── Section: Reglas de Negocio ─── */}
-        <SectionBlock
-          icon={<ClipboardList className="h-4 w-4 text-accent" />}
-          title="Reglas de Negocio"
-        >
-          <div className="overflow-hidden rounded-lg border border-border">
-            <Table>
-              <TableBody>
-                <BooleanRow
-                  label="Modifica valor a pagar"
-                  value={empresa.modificaValor}
-                />
-                <BooleanRow
-                  label="Acepta otros cheques"
-                  value={empresa.aceptaOtrosCheques}
-                />
-                <BooleanRow
-                  label="Recibe depositos"
-                  value={empresa.recibeDepositos}
-                />
-                <BooleanRow
-                  label="Busca codigo por nombre"
-                  value={empresa.buscaCodigoPorNombre}
-                />
-              </TableBody>
-            </Table>
-          </div>
-        </SectionBlock>
-
-        {/* ─── Section: Productos Asociados ─── */}
-        <SectionBlock
-          icon={<Package className="h-4 w-4 text-accent" />}
-          title="Productos Asociados"
-        >
-          <div className="overflow-hidden rounded-lg border border-border">
-            <Table>
-              <TableHeader>
-                <TableRow className="border-border bg-muted/60">
-                  <TableHead className="text-muted-foreground font-semibold">
-                    Codigo
-                  </TableHead>
-                  <TableHead className="text-muted-foreground font-semibold">
-                    Nombre
-                  </TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {empresa.productos.map((p) => (
-                  <TableRow key={p.codigo} className="border-border">
-                    <TableCell className="font-mono font-semibold text-foreground">
-                      {p.codigo}
-                    </TableCell>
-                    <TableCell className="text-foreground">
-                      {p.nombre}
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </div>
-        </SectionBlock>
-
-        {/* ─── Section: Ejemplos de Codigo ─── */}
-        <SectionBlock
-          icon={<FileCode className="h-4 w-4 text-accent" />}
-          title="Ejemplos de Codigo"
-        >
-          <div className="overflow-hidden rounded-lg border border-border">
-            <Table>
-              <TableHeader>
-                <TableRow className="border-border bg-muted/60">
-                  <TableHead className="text-muted-foreground font-semibold">
-                    Producto
-                  </TableHead>
-                  <TableHead className="text-muted-foreground font-semibold">
-                    Ejemplo
-                  </TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {empresa.ejemplosCodigo.map((e, i) => (
-                  <TableRow key={i} className="border-border">
-                    <TableCell className="text-foreground">
-                      {e.producto}
-                    </TableCell>
-                    <TableCell className="font-mono font-semibold text-foreground">
-                      {e.ejemplo}
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </div>
-        </SectionBlock>
-
-        {/* ─── Section: Subempresas ─── */}
-        {empresa.subempresas.length > 0 && (
-          <SectionBlock
-            icon={<Building className="h-4 w-4 text-accent" />}
-            title="Subempresas Asociadas"
-          >
-            <div className="overflow-hidden rounded-lg border border-border">
-              <Table>
-                <TableHeader>
-                  <TableRow className="border-border bg-muted/60">
-                    <TableHead className="text-muted-foreground font-semibold">
-                      Codigo
-                    </TableHead>
-                    <TableHead className="text-muted-foreground font-semibold">
-                      Nombre
-                    </TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {empresa.subempresas.map((s) => (
-                    <TableRow key={s.codigo} className="border-border">
-                      <TableCell className="font-mono font-semibold text-foreground">
-                        {s.codigo}
-                      </TableCell>
-                      <TableCell className="text-foreground">
-                        {s.nombre}
-                      </TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            </div>
-          </SectionBlock>
-        )}
-
-        {/* ─── Section: Condiciones ─── */}
-        <SectionBlock
-          icon={<ScrollText className="h-4 w-4 text-accent" />}
-          title="Condiciones"
-        >
-          {empresa.condiciones.length === 0 ? (
-            <p className="text-sm text-muted-foreground">
-              Esta empresa no tiene condiciones especiales registradas.
-            </p>
-          ) : (
-            <Accordion type="multiple" className="w-full">
-              {empresa.condiciones.map((c, i) => (
-                <AccordionItem
-                  key={i}
-                  value={`cond-${i}`}
-                  className="border-border"
-                >
-                  <AccordionTrigger className="text-sm font-semibold text-foreground hover:text-accent hover:no-underline">
-                    {c.titulo}
-                  </AccordionTrigger>
-                  <AccordionContent className="text-sm leading-relaxed text-muted-foreground">
-                    {c.condicion}
-                  </AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
-          )}
-        </SectionBlock>
-
-        {/* ─── Section: Busqueda de Clientes ─── */}
-        {empresa.buscaCodigoPorNombre && (
-          <SectionBlock
-            icon={<UserSearch className="h-4 w-4 text-accent" />}
-            title="Busqueda de Clientes / Alumnos"
-          >
-            <form
-              onSubmit={handleBuscarAlumno}
-              className="mb-4 flex flex-col gap-3 sm:flex-row"
+            {/* ─── Section: Configuracion Transaccional ─── */}
+            <SectionBlock
+              icon={<Banknote className="h-4 w-4 text-accent" />}
+              title="Configuracion Transaccional"
             >
-              <div className="relative flex-1">
-                <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                <Input
-                  placeholder="Buscar por nombre del cliente o alumno..."
-                  value={busquedaAlumno}
-                  onChange={(e) => {
-                    setBusquedaAlumno(e.target.value)
-                    setMostrarResultados(false)
-                  }}
-                  className="pl-9 bg-card text-foreground placeholder:text-muted-foreground border-border"
-                />
-              </div>
-              <Button
-                type="submit"
-                className="bg-accent text-accent-foreground hover:bg-accent/90 font-semibold"
-              >
-                Buscar
-              </Button>
-            </form>
-
-            {mostrarResultados && (
-              <>
-                {alumnosFiltrados.length === 0 ? (
-                  <div className="rounded-lg border border-border bg-muted py-8 text-center">
-                    <Search className="mx-auto mb-2 h-8 w-8 text-muted-foreground/50" />
-                    <p className="text-sm text-muted-foreground">
-                      No se encontraron resultados para &ldquo;
-                      {busquedaAlumno}&rdquo;
-                    </p>
-                  </div>
-                ) : (
-                  <div className="overflow-hidden rounded-lg border border-border">
-                    <Table>
-                      <TableHeader>
-                        <TableRow className="border-border bg-muted/60">
-                          <TableHead className="text-muted-foreground font-semibold">
-                            Codigo Alumno
-                          </TableHead>
-                          <TableHead className="text-muted-foreground font-semibold">
-                            Nombre
-                          </TableHead>
-                        </TableRow>
-                      </TableHeader>
-                      <TableBody>
-                        {alumnosFiltrados.map((a) => (
-                          <TableRow
-                            key={a.codigo}
-                            className="border-border"
+              <div className="overflow-hidden rounded-lg border border-border">
+                <Table>
+                  <TableBody>
+                    <DetailRow label="TRN Normal">
+                      <span className=" font-bold text-foreground">
+                        {empresa.trn}
+                      </span>
+                    </DetailRow>
+                    <DetailRow label="Monedas Aceptadas">
+                      <div className="flex flex-wrap gap-1.5">
+                        {empresa.monedasAceptadas.map((m) => (
+                          <Badge
+                            key={m}
+                            className="bg-primary/10 text-primary  font-bold px-2.5 py-0.5"
                           >
-                            <TableCell className="font-mono font-semibold text-foreground">
-                              {a.codigo}
-                            </TableCell>
-                            <TableCell className="text-foreground">
-                              {a.nombre}
-                            </TableCell>
-                          </TableRow>
+                            {m}
+                          </Badge>
                         ))}
-                      </TableBody>
-                    </Table>
-                  </div>
-                )}
-              </>
+                      </div>
+                    </DetailRow>
+                    <DetailRow label="Agencia que Contabiliza">
+                      <span className="font-semibold text-foreground">
+                        {empresa.agenciaContabiliza}
+                      </span>
+                    </DetailRow>
+                    <DetailRow label="Transacciones No Aplicadas">
+                      <ul className="flex flex-col gap-1">
+                        {empresa.transaccionesNoAplicadas.map((t, i) => (
+                          <li
+                            key={i}
+                            className="flex items-start gap-2 text-sm text-foreground"
+                          >
+                            <XCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-destructive" />
+                            {t}
+                          </li>
+                        ))}
+                      </ul>
+                    </DetailRow>
+                    <BooleanRow
+                      label="Modifica valor a pagar"
+                      value={empresa.modificaValor}
+                    />
+                    <BooleanRow
+                      label="Acepta otros cheques"
+                      value={empresa.aceptaOtrosCheques}
+                    />
+                    <BooleanRow
+                      label="Recibe depositos"
+                      value={empresa.recibeDepositos}
+                    />
+                    <BooleanRow
+                      label="Busca codigo por nombre"
+                      value={empresa.buscaCodigoPorNombre}
+                    />
+                  </TableBody>
+                </Table>
+              </div>
+            </SectionBlock>
+
+            {/* ─── Section: Productos Asociados ─── */}
+            <SectionBlock
+              icon={<Package className="h-4 w-4 text-accent" />}
+              title="Productos Asociados"
+            >
+              <div className="overflow-hidden rounded-lg border border-border">
+                <Table>
+                  <TableHeader>
+                    <TableRow className="border-border bg-muted/60">
+                      <TableHead className="text-muted-foreground font-semibold">
+                        Codigo
+                      </TableHead>
+                      <TableHead className="text-muted-foreground font-semibold">
+                        Nombre
+                      </TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {empresa.productos.map((p) => (
+                      <TableRow key={p.codigo} className="border-border">
+                        <TableCell className=" font-semibold text-foreground">
+                          {p.codigo}
+                        </TableCell>
+                        <TableCell className="text-foreground">
+                          {p.nombre}
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </div>
+            </SectionBlock>
+
+            {/* ─── Section: Ejemplos de Codigo ─── */}
+            <SectionBlock
+              icon={<FileCode className="h-4 w-4 text-accent" />}
+              title="Ejemplos de Codigo"
+            >
+              <div className="overflow-hidden rounded-lg border border-border">
+                <Table>
+                  <TableHeader>
+                    <TableRow className="border-border bg-muted/60">
+                      <TableHead className="text-muted-foreground font-semibold">
+                        Producto
+                      </TableHead>
+                      <TableHead className="text-muted-foreground font-semibold">
+                        Ejemplo
+                      </TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {empresa.ejemplosCodigo.map((e, i) => (
+                      <TableRow key={i} className="border-border">
+                        <TableCell className="text-foreground">
+                          {e.producto}
+                        </TableCell>
+                        <TableCell className=" font-semibold text-foreground">
+                          {e.ejemplo}
+                        </TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </div>
+            </SectionBlock>
+
+            {/* ─── Section: Subempresas ─── */}
+            {empresa.subempresas.length > 0 && (
+              <SectionBlock
+                icon={<Building className="h-4 w-4 text-accent" />}
+                title="Subempresas Asociadas"
+              >
+                <div className="overflow-hidden rounded-lg border border-border">
+                  <Table>
+                    <TableHeader>
+                      <TableRow className="border-border bg-muted/60">
+                        <TableHead className="text-muted-foreground font-semibold">
+                          Codigo
+                        </TableHead>
+                        <TableHead className="text-muted-foreground font-semibold">
+                          Nombre
+                        </TableHead>
+                      </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {empresa.subempresas.map((s) => (
+                        <TableRow key={s.codigo} className="border-border">
+                          <TableCell className=" font-semibold text-foreground">
+                            {s.codigo}
+                          </TableCell>
+                          <TableCell className="text-foreground">
+                            {s.nombre}
+                          </TableCell>
+                        </TableRow>
+                      ))}
+                    </TableBody>
+                  </Table>
+                </div>
+              </SectionBlock>
             )}
-          </SectionBlock>
-        )}
+
+            {/* ─── Section: Condiciones ─── */}
+            <SectionBlock
+              icon={<ScrollText className="h-4 w-4 text-accent" />}
+              title="Condiciones"
+            >
+              {empresa.condiciones.length === 0 ? (
+                <p className="text-sm text-muted-foreground">
+                  Esta empresa no tiene condiciones especiales registradas.
+                </p>
+              ) : (
+                <Accordion type="multiple" className="w-full">
+                  {empresa.condiciones.map((c, i) => (
+                    <AccordionItem
+                      key={i}
+                      value={`cond-${i}`}
+                      className="border-border"
+                    >
+                      <AccordionTrigger className="text-sm font-semibold text-foreground hover:text-accent hover:no-underline">
+                        {c.titulo}
+                      </AccordionTrigger>
+                      <AccordionContent className="text-sm leading-relaxed text-muted-foreground">
+                        {c.condicion}
+                      </AccordionContent>
+                    </AccordionItem>
+                  ))}
+                </Accordion>
+              )}
+            </SectionBlock>
+          </div>
+        </div>
+
+        {/* Right column - Search section */}
+        <div className="lg:col-span-2 flex flex-col gap-6">
+          {/* ─── Section: Busqueda de Clientes ─── */}
+          {empresa.buscaCodigoPorNombre && (
+            <SectionBlock
+              icon={<UserSearch className="h-4 w-4 text-accent" />}
+              title="Busqueda de Clientes / Alumnos"
+            >
+              <form
+                onSubmit={handleBuscarAlumno}
+                className="mb-4 flex flex-col gap-3"
+              >
+                <div className="relative flex-1">
+                  <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                  <Input
+                    placeholder="Buscar por nombre del cliente o alumno..."
+                    value={busquedaAlumno}
+                    onChange={(e) => {
+                      setBusquedaAlumno(e.target.value)
+                      setMostrarResultados(false)
+                    }}
+                    className="pl-9 bg-card text-foreground placeholder:text-muted-foreground border-border"
+                  />
+                </div>
+                <Button
+                  type="submit"
+                  className="bg-accent text-accent-foreground hover:bg-accent/90 font-semibold"
+                >
+                  Buscar
+                </Button>
+              </form>
+
+              {mostrarResultados && (
+                <>
+                  {alumnosFiltrados.length === 0 ? (
+                    <div className="rounded-lg border border-border bg-muted py-8 text-center">
+                      <Search className="mx-auto mb-2 h-8 w-8 text-muted-foreground/50" />
+                      <p className="text-sm text-muted-foreground">
+                        No se encontraron resultados para &ldquo;
+                        {busquedaAlumno}&rdquo;
+                      </p>
+                    </div>
+                  ) : (
+                    <div className="overflow-hidden rounded-lg border border-border">
+                      <Table>
+                        <TableHeader>
+                          <TableRow className="border-border bg-muted/60">
+                            <TableHead className="text-muted-foreground font-semibold">
+                              Codigo Alumno
+                            </TableHead>
+                            <TableHead className="text-muted-foreground font-semibold">
+                              Nombre
+                            </TableHead>
+                          </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                          {alumnosFiltrados.map((a) => (
+                            <TableRow
+                              key={a.codigo}
+                              className="border-border"
+                            >
+                              <TableCell className=" font-semibold text-foreground">
+                                {a.codigo}
+                              </TableCell>
+                              <TableCell className="text-foreground">
+                                {a.nombre}
+                              </TableCell>
+                            </TableRow>
+                          ))}
+                        </TableBody>
+                      </Table>
+                    </div>
+                  )}
+                </>
+              )}
+            </SectionBlock>
+          )}
+        </div>
       </div>
     </main>
   )
@@ -433,7 +429,7 @@ function SectionBlock({
   children: React.ReactNode
 }) {
   return (
-    <section className="rounded-xl border border-border bg-card">
+    <section className="mb-6 rounded-sm border border-border bg-card">
       <div className="flex items-center gap-2 border-b border-border px-5 py-3">
         {icon}
         <h3 className="text-sm font-bold text-foreground">{title}</h3>
