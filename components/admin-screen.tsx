@@ -61,13 +61,19 @@ export function AdminScreen() {
   return (
     <div className="flex min-h-[calc(100vh-4rem)]">
       {/* Sidebar - Desktop */}
-      <aside className="hidden w-56 shrink-0 border-r border-border bg-sidebar lg:block">
-        <div className="flex h-full flex-col">
-          <div className="border-b border-sidebar-border p-4">
-            <h2 className="text-sm font-bold text-sidebar-foreground">
+      <aside className="hidden w-56 shrink-0 lg:block">
+        {/*
+          sticky top-16: se queda fijo justo debajo del header (h-16 = 4rem)
+          h-[calc(100vh-4rem)]: ocupa exactamente el alto restante de la pantalla
+          El contenido scrolleable es el main, no el sidebar
+        */}
+        <div className="sticky top-16 h-[calc(100vh-4rem)] flex flex-col border-r border-border bg-card">
+          <div className="border-b border-border px-4 py-4">
+            <h2 className="text-sm font-bold text-foreground">
               Panel de Administracion
             </h2>
           </div>
+
           <nav className="flex flex-1 flex-col gap-1 p-2">
             {sidebarItems.map((item) => {
               const Icon = item.icon
@@ -77,8 +83,8 @@ export function AdminScreen() {
                   key={item.id}
                   onClick={() => setActiveSection(item.id)}
                   className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${isActive
-                      ? "bg-sidebar-accent text-sidebar-primary"
-                      : "text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-foreground"
+                      ? "bg-primary/10 text-primary"
+                      : "text-muted-foreground hover:bg-muted hover:text-foreground"
                     }`}
                 >
                   <Icon className="h-4 w-4" />
@@ -87,12 +93,13 @@ export function AdminScreen() {
               )
             })}
           </nav>
-          <div className="border-t border-sidebar-border p-3">
+
+          <div className="border-t border-border p-3">
             <Button
               variant="ghost"
               size="sm"
               onClick={() => setView("dashboard")}
-              className="w-full justify-start text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-foreground"
+              className="w-full justify-start text-muted-foreground hover:bg-muted hover:text-foreground"
             >
               <ArrowLeft className="mr-2 h-4 w-4" />
               Volver al Dashboard
@@ -114,9 +121,7 @@ export function AdminScreen() {
                   setActiveSection(item.id)
                   setMobileMenuOpen(false)
                 }}
-                className={`flex flex-col items-center gap-0.5 rounded-md px-2 py-1.5 text-[10px] font-medium transition-colors ${isActive
-                    ? "text-accent"
-                    : "text-muted-foreground"
+                className={`flex flex-col items-center gap-0.5 rounded-md px-2 py-1.5 text-[10px] font-medium transition-colors ${isActive ? "text-primary" : "text-muted-foreground"
                   }`}
               >
                 <Icon className="h-4 w-4" />
@@ -155,7 +160,7 @@ export function AdminScreen() {
             </div>
             <Button
               onClick={() => setDialogOpen(true)}
-              className="bg-accent text-accent-foreground hover:bg-accent/90 font-semibold"
+              className="bg-primary text-primary-foreground hover:bg-primary/90 font-semibold"
             >
               <Plus className="mr-1.5 h-4 w-4" />
               Agregar Nuevo
@@ -183,18 +188,18 @@ function EmpresasTable() {
       <Table>
         <TableHeader>
           <TableRow className="border-border bg-muted">
-            <TableHead className="text-muted-foreground font-semibold">Codigo</TableHead>
-            <TableHead className="text-muted-foreground font-semibold">Nombre</TableHead>
-            <TableHead className="hidden text-muted-foreground font-semibold md:table-cell">Rubro</TableHead>
-            <TableHead className="hidden text-muted-foreground font-semibold sm:table-cell">TRN</TableHead>
-            <TableHead className="text-muted-foreground font-semibold">Estado</TableHead>
-            <TableHead className="text-right text-muted-foreground font-semibold">Acciones</TableHead>
+            <TableHead className="font-bold">Codigo</TableHead>
+            <TableHead className="font-bold">Nombre</TableHead>
+            <TableHead className="hidden font-bold md:table-cell">Rubro</TableHead>
+            <TableHead className="hidden font-bold sm:table-cell">TRN</TableHead>
+            <TableHead className="font-bold">Estado</TableHead>
+            <TableHead className="text-right font-bold">Acciones</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {empresas.map((e) => (
             <TableRow key={e.id} className="border-border">
-              <TableCell className=" font-semibold text-foreground text-sm">
+              <TableCell className="font-semibold text-foreground text-sm">
                 {e.codigo}
               </TableCell>
               <TableCell className="text-foreground text-sm max-w-[200px] truncate">
@@ -203,7 +208,7 @@ function EmpresasTable() {
               <TableCell className="hidden text-foreground text-sm md:table-cell">
                 {e.rubro}
               </TableCell>
-              <TableCell className="hidden  text-foreground text-sm sm:table-cell">
+              <TableCell className="hidden text-foreground text-sm sm:table-cell">
                 {e.trn}
               </TableCell>
               <TableCell>
@@ -251,18 +256,18 @@ function RubrosTable() {
       <Table>
         <TableHeader>
           <TableRow className="border-border bg-muted">
-            <TableHead className="text-muted-foreground font-semibold">ID</TableHead>
-            <TableHead className="text-muted-foreground font-semibold">Nombre</TableHead>
-            <TableHead className="text-muted-foreground font-semibold">Icono</TableHead>
-            <TableHead className="text-right text-muted-foreground font-semibold">Acciones</TableHead>
+            <TableHead className="font-bold">ID</TableHead>
+            <TableHead className="font-bold">Nombre</TableHead>
+            <TableHead className="font-bold">Icono</TableHead>
+            <TableHead className="text-right font-bold">Acciones</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {rubros.map((r) => (
             <TableRow key={r.id} className="border-border">
-              <TableCell className=" font-semibold text-foreground">{r.id}</TableCell>
+              <TableCell className="font-semibold text-foreground">{r.id}</TableCell>
               <TableCell className="text-foreground">{r.nombre}</TableCell>
-              <TableCell className=" text-muted-foreground text-sm">{r.icono}</TableCell>
+              <TableCell className="text-muted-foreground text-sm">{r.icono}</TableCell>
               <TableCell className="text-right">
                 <div className="flex items-center justify-end gap-1">
                   <Button variant="ghost" size="sm" className="h-8 w-8 p-0 text-muted-foreground hover:text-accent">
@@ -292,16 +297,16 @@ function ProductosTable() {
       <Table>
         <TableHeader>
           <TableRow className="border-border bg-muted">
-            <TableHead className="text-muted-foreground font-semibold">Codigo</TableHead>
-            <TableHead className="text-muted-foreground font-semibold">Nombre</TableHead>
-            <TableHead className="hidden text-muted-foreground font-semibold md:table-cell">Empresa</TableHead>
-            <TableHead className="text-right text-muted-foreground font-semibold">Acciones</TableHead>
+            <TableHead className="font-bold">Codigo</TableHead>
+            <TableHead className="font-bold">Nombre</TableHead>
+            <TableHead className="hidden font-bold md:table-cell">Empresa</TableHead>
+            <TableHead className="text-right font-bold">Acciones</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {allProducts.map((p, i) => (
             <TableRow key={i} className="border-border">
-              <TableCell className=" font-semibold text-foreground">{p.codigo}</TableCell>
+              <TableCell className="font-semibold text-foreground">{p.codigo}</TableCell>
               <TableCell className="text-foreground">{p.nombre}</TableCell>
               <TableCell className="hidden text-muted-foreground text-sm md:table-cell max-w-[200px] truncate">
                 {p.empresa}
@@ -336,16 +341,16 @@ function MonedasTable() {
       <Table>
         <TableHeader>
           <TableRow className="border-border bg-muted">
-            <TableHead className="text-muted-foreground font-semibold">Codigo</TableHead>
-            <TableHead className="text-muted-foreground font-semibold">Nombre</TableHead>
-            <TableHead className="text-muted-foreground font-semibold">Simbolo</TableHead>
-            <TableHead className="text-right text-muted-foreground font-semibold">Acciones</TableHead>
+            <TableHead className="font-bold">Codigo</TableHead>
+            <TableHead className="font-bold">Nombre</TableHead>
+            <TableHead className="font-bold">Simbolo</TableHead>
+            <TableHead className="text-right font-bold">Acciones</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {monedas.map((m) => (
             <TableRow key={m.codigo} className="border-border">
-              <TableCell className=" font-semibold text-foreground">{m.codigo}</TableCell>
+              <TableCell className="font-semibold text-foreground">{m.codigo}</TableCell>
               <TableCell className="text-foreground">{m.nombre}</TableCell>
               <TableCell className="text-lg font-bold text-foreground">{m.simbolo}</TableCell>
               <TableCell className="text-right">
@@ -374,17 +379,17 @@ function UsuariosTable() {
       <Table>
         <TableHeader>
           <TableRow className="border-border bg-muted">
-            <TableHead className="text-muted-foreground font-semibold">Usuario</TableHead>
-            <TableHead className="text-muted-foreground font-semibold">Nombre</TableHead>
-            <TableHead className="hidden text-muted-foreground font-semibold sm:table-cell">Rol</TableHead>
-            <TableHead className="text-muted-foreground font-semibold">Estado</TableHead>
-            <TableHead className="text-right text-muted-foreground font-semibold">Acciones</TableHead>
+            <TableHead className="font-bold">Usuario</TableHead>
+            <TableHead className="font-bold">Nombre</TableHead>
+            <TableHead className="hidden font-bold sm:table-cell">Rol</TableHead>
+            <TableHead className="font-bold">Estado</TableHead>
+            <TableHead className="text-right font-bold">Acciones</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {usuarios.map((u) => (
             <TableRow key={u.id} className="border-border">
-              <TableCell className=" font-semibold text-foreground">{u.usuario}</TableCell>
+              <TableCell className="font-semibold text-foreground">{u.usuario}</TableCell>
               <TableCell className="text-foreground">{u.nombre}</TableCell>
               <TableCell className="hidden sm:table-cell">
                 <Badge

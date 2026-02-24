@@ -113,17 +113,17 @@ export function DashboardScreen() {
                     return (
                       <Card
                         key={empresa.id}
-                        className="group cursor-pointer border-border bg-card transition-all hover:border-accent hover:shadow-md"
+                        className="group cursor-pointer border-border bg-card transition-all hover:border-primary hover:shadow-lg"
                         onClick={() => selectEmpresa(empresa.id)}
                       >
                         <CardContent className="p-4">
                           <div className="flex items-start gap-3">
-                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 transition-colors group-hover:bg-accent/15">
-                              <RubroIcon className="h-5 w-5 text-primary group-hover:text-accent" />
+                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 transition-colors group-hover:bg-primary/15">
+                              <RubroIcon className="h-5 w-5 text-primary group-hover:text-primary" />
                             </div>
                             <div className="min-w-0 flex-1">
                               <div className="flex items-center gap-2">
-                                <span className="text-xs  font-semibold text-muted-foreground">
+                                <span className="text-xs  font-bold">
                                   {empresa.codigo}
                                 </span>
                                 <Badge
@@ -141,7 +141,7 @@ export function DashboardScreen() {
                                   {empresa.estado}
                                 </Badge>
                               </div>
-                              <h4 className="mt-1 text-sm font-bold leading-snug text-foreground group-hover:text-accent transition-colors">
+                              <h4 className="mt-1 text-sm font-bold leading-snug text-foreground group-hover:text-primary transition-colors">
                                 {empresa.nombre}
                               </h4>
                               <p className="mt-1.5 text-xs text-muted-foreground">

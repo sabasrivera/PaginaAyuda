@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useMemo } from "react"
+import { useState, useMemo, useEffect } from "react"
 import { useApp } from "@/lib/app-context"
 import { empresas, alumnosMock } from "@/lib/mock-data"
 import { Badge } from "@/components/ui/badge"
@@ -43,6 +43,10 @@ export function EmpresaDetalleScreen() {
   const [busquedaAlumno, setBusquedaAlumno] = useState("")
   const [mostrarResultados, setMostrarResultados] = useState(false)
 
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [])
+
   const alumnosFiltrados = useMemo(() => {
     if (!busquedaAlumno.trim()) return []
     const q = busquedaAlumno.toLowerCase()
@@ -75,20 +79,10 @@ export function EmpresaDetalleScreen() {
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-6 lg:px-6">
-      {/* Back */}
-      <Button
-        variant="ghost"
-        size="sm"
-        onClick={() => setView("dashboard")}
-        className="mb-4 text-muted-foreground hover:text-foreground"
-      >
-        <ArrowLeft className="mr-1.5 h-4 w-4" />
-        Volver al listado
-      </Button>
 
       {/* Header */}
       <div className={empresa.buscaCodigoPorNombre ? "mb-6 rounded-xl border border-border bg-card p-5" : "mb-6 rounded-xl border border-border bg-card p-5 w-full lg:max-w-3xl mx-auto"}>
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <div className="flex flex-wrap items-center gap-2">
               <h2 className="text-xl font-bold text-foreground">
@@ -125,6 +119,17 @@ export function EmpresaDetalleScreen() {
               </span>
             </div>
           </div>
+
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => setView("dashboard")}
+            className="text-muted-foreground hover:text-foreground"
+          >
+            <ArrowLeft className="mr-1.5 h-4 w-4" />
+            Volver al listado
+          </Button>
+
         </div>
       </div>
 
@@ -208,10 +213,10 @@ export function EmpresaDetalleScreen() {
                 <Table>
                   <TableHeader>
                     <TableRow className="border-border bg-muted/60">
-                      <TableHead className="text-muted-foreground font-semibold">
+                      <TableHead className="font-bold">
                         Codigo
                       </TableHead>
-                      <TableHead className="text-muted-foreground font-semibold">
+                      <TableHead className="font-bold">
                         Nombre
                       </TableHead>
                     </TableRow>
@@ -241,10 +246,10 @@ export function EmpresaDetalleScreen() {
                 <Table>
                   <TableHeader>
                     <TableRow className="border-border bg-muted/60">
-                      <TableHead className="text-muted-foreground font-semibold">
+                      <TableHead className="font-bold">
                         Producto
                       </TableHead>
-                      <TableHead className="text-muted-foreground font-semibold">
+                      <TableHead className="font-bold">
                         Ejemplo
                       </TableHead>
                     </TableRow>
@@ -275,10 +280,10 @@ export function EmpresaDetalleScreen() {
                   <Table>
                     <TableHeader>
                       <TableRow className="border-border bg-muted/60">
-                        <TableHead className="text-muted-foreground font-semibold">
+                        <TableHead className="font-bold">
                           Codigo
                         </TableHead>
-                        <TableHead className="text-muted-foreground font-semibold">
+                        <TableHead className="font-bold">
                           Nombre
                         </TableHead>
                       </TableRow>
@@ -378,10 +383,10 @@ export function EmpresaDetalleScreen() {
                       <Table>
                         <TableHeader>
                           <TableRow className="border-border bg-muted/60">
-                            <TableHead className="text-muted-foreground font-semibold">
+                            <TableHead className="font-bold">
                               Codigo Alumno
                             </TableHead>
-                            <TableHead className="text-muted-foreground font-semibold">
+                            <TableHead className="font-bold">
                               Nombre
                             </TableHead>
                           </TableRow>
@@ -449,7 +454,7 @@ function DetailRow({
 }) {
   return (
     <TableRow className="border-border">
-      <TableCell className="w-1/3 align-top bg-muted/40 text-sm font-semibold text-muted-foreground">
+      <TableCell className="w-1/3 align-top bg-muted/40 text-sm font-bold">
         {label}
       </TableCell>
       <TableCell className="text-sm">{children}</TableCell>
@@ -461,7 +466,7 @@ function DetailRow({
 function BooleanRow({ label, value }: { label: string; value: boolean }) {
   return (
     <TableRow className="border-border">
-      <TableCell className="w-1/3 align-middle bg-muted/40 text-sm font-semibold text-muted-foreground">
+      <TableCell className="w-1/3 align-middle bg-muted/40 text-sm font-bold">
         {label}
       </TableCell>
       <TableCell>

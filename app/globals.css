@@ -10,7 +10,7 @@
   --card-foreground: #486759;
   --popover: #ffffff;
   --popover-foreground: #486759;
-  --primary: #486759;
+  --primary: #006738;
   --primary-foreground: #fbfbfb;
   --secondary: #e6e6e6;
   --secondary-foreground: #486759;
@@ -29,19 +29,19 @@
   --chart-4: #e6e6e6;
   --chart-5: #000000;
   --radius: 0.625rem;
-  --sidebar: #486759;
+  --sidebar: #006738;
   --sidebar-foreground: #fbfbfb;
-  --sidebar-primary: #f4801f;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #3a5548;
-  --sidebar-accent-foreground: #fbfbfb;
-  --sidebar-border: #3a5548;
+  --sidebar-primary: #ffffff;
+  --sidebar-primary-foreground: #006738;
+  --sidebar-accent: #004d2a;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #e6e6e6;
   --sidebar-ring: #f4801f;
 }
 
 @theme inline {
   --font-sans: 'Nunito Sans', sans-serif;
-  --: 'Geist Mono', 'Geist Mono Fallback';
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
